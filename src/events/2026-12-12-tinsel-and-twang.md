@@ -14,6 +14,11 @@ earlyBird: 2026-12-01
 earlyBirdTime: 11:59 pm
 earlyBirdPrice: $30 per person or $50 for two
 tickets: https://dsccountrychristmasball.rsvpify.com/
+promoVideo: https://files.dcsocialcollective.com/video/tinsel-and-twang-promo-4k.mp4
+promoPoster: /video/tinsel-and-twang-promo.jpg
+promoHeading: Tinsel & Twang, December 12
+promoText: Our first-ever All-American Country Christmas Ball at Blue Valley Vineyard & Winery. Saturday, December 12.
+promoOnHome: true
 highlightsBlock: false
 sections:
 - heading: All-American Country Christmas
