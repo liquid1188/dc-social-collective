@@ -19,6 +19,10 @@ promoPoster: /video/tinsel-and-twang-promo.jpg
 promoHeading: Tinsel & Twang, December 12
 promoText: Our first-ever All-American Country Christmas Ball at Blue Valley Vineyard & Winery. Saturday, December 12.
 promoOnHome: true
+featuring: The Bailey Marie Band
+featuringPhoto: /images/events/2026-12-12/bailey-marie-band.jpg
+featuringAlt: The Bailey Marie Band performing on a stage lit blue in front of an American flag
+featuringText: Bailey Marie is a singer-songwriter and national recording artist who has played the Apollo Theater in New York City and the Roxy in Hollywood, and has sung the National Anthem for professional sports and NASCAR. Her band plays live from 8:30, and she leads the line dance lesson.
 highlightsBlock: false
 sections:
 - heading: All-American Country Christmas

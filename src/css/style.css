@@ -86,6 +86,7 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .next .kicker { font-size: .85rem; color: var(--coral-dark); font-weight: 600; margin: 0 0 .3rem; }
 .next h2 { font-size: 1.7rem; margin: 0 0 .3rem; }
 .next .meta { color: var(--ink-2); margin: 0 0 1rem; font-size: .98rem; }
+.next .feat { margin: -.05rem 0 .45rem; font-weight: 600; font-size: 1rem; color: var(--ink); }
 .next .btn { width: 100%; text-align: center; }
 /* Card plus the next event's promo video under the flyer */
 .next-col { justify-self: end; width: 100%; max-width: 420px; display: grid; gap: 1rem; }
@@ -145,6 +146,16 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .events .thumb { width: 180px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; order: 0; }
 .events .date { order: -1; }
 .events a:hover h3 { color: var(--coral-dark); }
+/* The act playing the next night, under the calendar list. Shows only when the next event names one. */
+.act { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 2rem; text-decoration: none; color: inherit; }
+.act img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 12px; }
+.band.navy .act .eyebrow { color: var(--amber); margin-bottom: .5rem; }
+.act h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .6rem; }
+.act p:not(.eyebrow) { color: rgba(255,255,255,.82); margin: 0 0 1rem; }
+.act .read { color: var(--amber); font-weight: 600; border-bottom: 2px solid transparent; }
+.act:hover .read { border-bottom-color: currentColor; }
+.act:hover h3 { color: var(--amber); }
+@media (max-width: 860px) { .act { grid-template-columns: 1fr; gap: 1.1rem; } }
 .band.navy .events a:hover h3 { color: var(--amber); }
 @media (max-width: 720px) {
   .events a { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; }
