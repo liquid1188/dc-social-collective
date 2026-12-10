@@ -146,16 +146,9 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .events .thumb { width: 180px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; order: 0; }
 .events .date { order: -1; }
 .events a:hover h3 { color: var(--coral-dark); }
-/* The act playing the next night, under the calendar list. Shows only when the next event names one. */
-.act { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; margin-top: 2rem; text-decoration: none; color: inherit; }
-.act img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 12px; }
-.band.navy .act .eyebrow { color: var(--amber); margin-bottom: .5rem; }
-.act h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .6rem; }
-.act p:not(.eyebrow) { color: rgba(255,255,255,.82); margin: 0 0 1rem; }
-.act .read { color: var(--amber); font-weight: 600; border-bottom: 2px solid transparent; }
-.act:hover .read { border-bottom-color: currentColor; }
-.act:hover h3 { color: var(--amber); }
-@media (max-width: 860px) { .act { grid-template-columns: 1fr; gap: 1.1rem; } }
+/* The band playing a night, inside its own calendar row. Shows only when the event names one. */
+.events .feat { display: flex; align-items: center; gap: .7rem; margin: .7rem 0 0; font-weight: 600; font-size: .98rem; line-height: 1.3; }
+.events .feat img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 95% 30%; flex: none; }
 .band.navy .events a:hover h3 { color: var(--amber); }
 @media (max-width: 720px) {
   .events a { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; }

@@ -60,21 +60,10 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
       <li><a href="{{ e.url }}">
         <span class="date">{{ e | iso | shortDate }}<small>{{ e | iso | weekday }} · {{ e.data.time }}</small></span>
         <img class="thumb{% if e.data.imagePortrait %} portrait{% endif %}" src="{{ e.data.image }}" alt="" loading="lazy" width="{{ e.data.imageW }}" height="{{ e.data.imageH }}">
-        <span><h3>{{ e.data.title }}</h3><p class="venue">{{ e.data.venue }}</p></span>
+        <span><h3>{{ e.data.title }}</h3><p class="venue">{{ e.data.venue }}</p>{% if e.data.featuring %}<p class="feat">{% if e.data.featuringPhoto %}<img src="{{ e.data.featuringPhoto }}" alt="{{ e.data.featuringAlt or "" }}" loading="lazy" width="64" height="64">{% endif %}<span>Featuring <span class="nowrap">{{ e.data.featuring }}</span></span></p>{% endif %}</span>
       </a></li>
     {%- endfor %}
     </ul>
-    {%- if nxt and nxt.data.featuring and nxt.data.featuringPhoto %}
-    <a class="act" href="{{ nxt.url }}">
-      <img src="{{ nxt.data.featuringPhoto }}" alt="{{ nxt.data.featuringAlt or nxt.data.featuring }}" loading="lazy" width="1319" height="742">
-      <div>
-        <p class="eyebrow">Live on {{ nxt | iso | longDate }}</p>
-        <h3>{{ nxt.data.featuring }}</h3>
-        {%- if nxt.data.featuringText %}<p>{{ nxt.data.featuringText }}</p>{% endif %}
-        <span class="read">See the night</span>
-      </div>
-    </a>
-    {%- endif %}
     <p class="sellout" style="margin-top:1.5rem">These sell out fast. New dates drop on <a href="{{ site.instagram }}" style="color:var(--amber)">Instagram</a> first, or <a href="#signup" style="color:var(--amber)">join the list</a> to get them by email.</p>
   </div>
 </section>
