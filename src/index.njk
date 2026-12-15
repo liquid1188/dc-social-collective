@@ -182,6 +182,7 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
 
 
 
+{%- if merch.open %}
 <section class="band dusk-merch">
   <div class="wrap merch">
     <div>
@@ -192,6 +193,7 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
     <img src="/images/merch-hoodie.jpg" alt="The DSC logo hoodie in green" loading="lazy" width="1000" height="1000">
   </div>
 </section>
+{%- endif %}
 {%- if partners.items | length %}
 {#- The logo is a black wordmark on transparency, so this band stays on paper:
     on the navy it all but disappears. #}

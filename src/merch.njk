@@ -4,6 +4,13 @@ title: Merch
 permalink: /merch/
 description: "DC Social Collective hoodies, tees, hats, totes and more, printed to order."
 ---
+{%- if not merch.open %}
+<div class="wrap page-head">
+  <h1>{{ merch.heading }}</h1>
+  <p class="lede">{{ merch.closedNote }}</p>
+  <p style="margin-top:1.4rem"><a class="btn" href="/events/">See upcoming events</a></p>
+</div>
+{%- else %}
 <div class="wrap page-head">
   <p class="eyebrow">{{ merch.eyebrow }}</p>
   <h1>{{ merch.heading }}</h1>
@@ -35,3 +42,4 @@ description: "DC Social Collective hoodies, tees, hats, totes and more, printed 
     <p style="margin-top:1.4rem"><a class="btn" href="{{ site.merch }}" target="_blank" rel="noopener">{{ merch.storeLabel }}</a></p>
   </div>
 </section>
+{%- endif %}

@@ -491,6 +491,8 @@ collections:
         media_folder: /src/images/merch
         public_folder: /images/merch
         fields:
+          - { name: open, label: Show the merch shop, widget: boolean, default: false, hint: "Off hides the Merch tab, the footer link and the homepage merch section, and the Merch page shows the note below instead of products. Turn it on once the new store links are in." }
+          - { name: closedNote, label: Note shown while the shop is off, widget: text }
           - { name: eyebrow, label: Small line above the heading }
           - { name: heading, label: Heading }
           - { name: lede, label: Line under the heading, widget: text }
