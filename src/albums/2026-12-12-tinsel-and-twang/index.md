@@ -4,8 +4,6 @@ date: "2026-12-12"
 credits:
   - name: "Christian Sacra"
     url: "https://www.instagram.com/christiansphotosnsuch/"
-  - name: "Siena Marie Photography"
-    url: "https://sienamariephotography.com/"
 venue: "Blue Valley Vineyard & Winery"
 cover: "225-A7402470.webp"
 photos:
