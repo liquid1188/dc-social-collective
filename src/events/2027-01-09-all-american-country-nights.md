@@ -11,6 +11,11 @@ image: /images/events/2027-01-09/flyer.jpg
 flyer: /images/events/2027-01-09/flyer.jpg
 flyerAlt: 'All-American Country Nights flyer: January 9, 6 to 10 PM, The Winery at La Grange, 4970 Antioch Rd, Haymarket, Virginia. Country swing, 2 step, line dancing, beginner lessons, live DJ, food and wine'
 tickets: https://dsccountrynightsjan9.rsvpify.com/
+promoVideo: https://files.dcsocialcollective.com/video/country-nights-jan9-promo-4k.mp4
+promoPoster: /video/country-nights-jan9-promo.jpg
+promoHeading: Country Nights at La Grange, January 9
+promoText: Blue Ridge views, a beginner country swing lesson, and a full dance floor at The Winery at La Grange. Saturday, January 9.
+promoOnHome: true
 highlightsBlock: false
 sections:
 - heading: All-American Country Nights
