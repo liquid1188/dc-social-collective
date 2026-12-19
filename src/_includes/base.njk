@@ -17,13 +17,15 @@
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ description or site.tagline }}">
   {%- set ogPath = "/og/" ~ page.inputPath.split("/").pop().replace(".md", "") ~ ".jpg" if (page.inputPath and "/events/" in page.inputPath and (flyer or image)) else "/og/site.jpg" %}
+  {#- A photo album shares with its own cover photo (built by scripts/og-cards.js), not the site card. -#}
+  {%- if page.inputPath and "/albums/" in page.inputPath and (cover or (photos and photos.length)) %}{% set ogPath = "/og/albums/" ~ page.inputPath.split("/").slice(-2, -1)[0] ~ ".jpg" %}{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:image" content="{{ site.url }}{{ ogPath }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ (title ~ ' at ' ~ site.name) if ogPath != '/og/site.jpg' else site.name }}">
+  <meta property="og:image:alt" content="{{ ((('Photos from ' ~ title) if '/og/albums/' in ogPath else title) ~ ' at ' ~ site.name) if ogPath != '/og/site.jpg' else site.name }}">
   <meta name="twitter:card" content="summary_large_image">
 {%- if site.ga4 %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4 }}"></script>

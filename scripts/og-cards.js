@@ -51,6 +51,58 @@ async function eventCard(src, out) {
   await canvas().composite(layers).jpeg({ quality: 88, mozjpeg: true }).toFile(out);
 }
 
+// Album card: the album's cover photo. A wide photo fills the card; a tall one
+// is shown whole beside the logo, the same way a tall flyer is.
+async function albumCard(input, out) {
+  const meta = await sharp(input).rotate().metadata();
+  const tall = (meta.autoOrient ? meta.autoOrient.height >= meta.autoOrient.width : meta.height >= meta.width);
+  if (tall) return eventCard(input, out);
+  const photo = await sharp(input).rotate().resize({ width: W, height: H, fit: "cover", position: sharp.strategy.attention }).toBuffer();
+  await sharp(photo).composite([{ input: bar(10), left: 0, top: H - 10 }]).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
+}
+
+// Same rule the album pages use for a mirrored photo's name in the files bucket.
+const r2Name = (name) =>
+  (decodeURIComponent(name.replace(/\+/g, " ")).replace(/\.[^.]*$/, "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "photo") +
+  (name.match(/\.[^.]*$/) || [""])[0].toLowerCase();
+
+async function albumCards(dir) {
+  const out = path.join(dir, "albums");
+  fs.mkdirSync(out, { recursive: true });
+  let filesBase = "";
+  try { filesBase = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8")).filesBase || ""; } catch {}
+  const folders = fs.readdirSync("src/albums").filter((f) => fs.existsSync(path.join("src/albums", f, "index.md")));
+  let n = 0;
+  const one = async (folder) => {
+    const fm = (fs.readFileSync(path.join("src/albums", folder, "index.md"), "utf8").split(/^---\s*$/m)[1]) || "";
+    if (/^draft:\s*true/m.test(fm)) return;
+    const cover = (/^cover:\s*['"]?([^'"\n]+)/m.exec(fm) || [])[1];
+    const first = (/^photos:\s*\n\s*-\s*['"]?([^'"\n]+)/m.exec(fm) || [])[1];
+    const source = (cover || first || "").trim().split("#")[0];
+    if (!source) return;
+    const dest = path.join(out, folder + ".jpg");
+    try {
+      let input;
+      if (/^https?:\/\//.test(source)) {
+        const url = filesBase ? filesBase + "/albums/" + folder + "/" + r2Name(source.split("/").pop()) : source;
+        const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+        if (!res.ok) throw new Error("cover fetch " + res.status);
+        input = Buffer.from(await res.arrayBuffer());
+      } else {
+        input = path.join("src/albums", folder, source.split("/").pop());
+        if (!fs.existsSync(input)) throw new Error("cover file missing");
+      }
+      await albumCard(input, dest); n++;
+    } catch (e) {
+      // The page already points at this address, so never leave it empty.
+      console.warn("[og] album", folder, "uses the site card:", e.message);
+      fs.copyFileSync(path.join(dir, "site.jpg"), dest);
+    }
+  };
+  for (let i = 0; i < folders.length; i += 6) await Promise.all(folders.slice(i, i + 6).map(one));
+  return n;
+}
+
 let sharp;
 export async function buildOgCards(outDir = "_site") {
   try { sharp = (await import("sharp")).default; }
@@ -68,5 +120,6 @@ export async function buildOgCards(outDir = "_site") {
     try { await eventCard(src, path.join(dir, file.replace(/\.md$/, ".jpg"))); n++; }
     catch (e) { console.warn("[og] skipped", file, e.message); }
   }
-  console.log(`[og] site card + ${n} event cards`);
+  const albums = await albumCards(dir);
+  console.log(`[og] site card + ${n} event cards + ${albums} album cards`);
 }
