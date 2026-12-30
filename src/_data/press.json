@@ -56,6 +56,14 @@
       "hc": 24
     },
     {
+      "name": "Folha de S.Paulo",
+      "logo": "/images/press/logos/folha.svg",
+      "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
+      "h": 24,
+      "hp": 24,
+      "hc": 20
+    },
+    {
       "name": "RSVPify",
       "logo": "/images/press/logos/rsvpify.svg",
       "url": "https://rsvpify.com/case-studies/dc-social/",

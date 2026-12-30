@@ -200,14 +200,14 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
   <div class="wrap boots">
     <div class="boots-copy">
       <p class="eyebrow">{{ pf.eyebrow }}</p>
-      {%- if pf.logo %}<a href="{{ pf.url }}" target="_blank" rel="noopener"><img class="boots-logo" src="{{ pf.logo }}" alt="{{ pf.name }}" loading="lazy" width="900" height="840"></a>{% endif %}
+      {%- if pf.logo %}<a href="{{ pf.url | tagged(pf.utm, 'logo') }}" target="_blank" rel="noopener" data-partner="{{ pf.name }}" data-partner-link="logo"><img class="boots-logo" src="{{ pf.logo }}" alt="{{ pf.name }}" loading="lazy" width="900" height="840"></a>{% endif %}
       <h2>{{ pf.heading }}</h2>
       <p class="lede">{{ pf.text }}</p>
-      <a class="btn" href="{{ pf.buttonUrl or pf.url }}" target="_blank" rel="noopener">{{ pf.button }}</a>
+      <a class="btn" href="{{ (pf.buttonUrl or pf.url) | tagged(pf.utm, pf.button) }}" target="_blank" rel="noopener" data-partner="{{ pf.name }}" data-partner-link="button">{{ pf.button }}</a>
     </div>
     <ul class="boots-row">
     {%- for b in pf.items %}
-      <li><a href="{{ b.url or pf.url }}" target="_blank" rel="noopener"><img src="{{ b.image }}" alt="{{ b.name }} boots" loading="lazy" width="1000" height="1000"><span>{{ b.name }}</span></a></li>
+      <li><a href="{{ (b.url or pf.url) | tagged(pf.utm, b.name) }}" target="_blank" rel="noopener" data-partner="{{ pf.name }}" data-partner-link="{{ b.name }}"><img src="{{ b.image }}" alt="{{ b.name }} boots" loading="lazy" width="1000" height="1000"><span>{{ b.name }}</span></a></li>
     {%- endfor %}
     </ul>
   </div>
@@ -219,7 +219,7 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
 <section class="band paper partner-band">
   <div class="wrap partner">
     <div>
-      <p class="eyebrow">Who we work with</p>
+      <p class="eyebrow">{{ partners.eyebrow or "Our sponsor" }}</p>
       {%- set h = partners.heading %}{%- for p in partners.items %}{%- set h = h | replace(p.name, '<a href="' + p.url + '" target="_blank" rel="noopener">' + p.name + '</a>') %}{%- endfor %}
       <h2>{{ h | safe }}</h2>
       {%- set l = partners.lede %}{%- for p in partners.items %}{%- set l = l | replace(p.name, '<a href="' + p.url + '" target="_blank" rel="noopener">' + p.name + '</a>') %}{%- endfor %}
@@ -227,7 +227,7 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
     </div>
     <div class="partner-logos">
     {%- for p in partners.items %}
-      <a class="partner-logo" href="{{ p.url }}" target="_blank" rel="noopener">
+      <a class="partner-logo" href="{{ p.url }}" target="_blank" rel="noopener" data-partner="{{ p.name }}" data-partner-link="logo">
         <img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy" width="900" height="48">
         <span>{{ p.role }} &middot; {{ partners.linkLabel }} &rarr;</span>
       </a>

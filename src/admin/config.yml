@@ -564,7 +564,8 @@ collections:
               - { name: heading, label: Heading }
               - { name: text, label: Paragraph, widget: text }
               - { name: button, label: Button }
-              - { name: buttonUrl, label: Button link, required: false, hint: "Where the button goes, tracking tags included. Left empty, it goes to the partner website." }
+              - { name: buttonUrl, label: Button link, required: false, hint: "Where the button goes. Left empty, it goes to the partner website." }
+              - { name: utm, label: Tracking tags, required: false, hint: "Added to every link in this ad so the partner can see which visits and orders came from our site. Leave as it is unless the partner asks for different tags." }
               - name: items
                 label: Products
                 widget: list
@@ -574,6 +575,7 @@ collections:
                   - { name: name, label: Name }
                   - { name: image, label: Photo, widget: image, hint: "A square photo on a white background looks best." }
                   - { name: url, label: Link, required: false }
+          - { name: eyebrow, label: Small line above the sponsor, required: false, hint: "For example, Our sponsor." }
           - { name: heading, label: Heading }
           - { name: lede, label: Paragraph, widget: text }
           - { name: linkLabel, label: Link text }

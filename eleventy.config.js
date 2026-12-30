@@ -14,6 +14,9 @@ export default function (eleventyConfig) {
   // player script in base.njk then streams the sharpest copy the screen and connection can take. The MP4 stays as the fallback.
   const hlsCopies = new Set(JSON.parse(fs.readFileSync("src/_data/hlsvideos.json", "utf8")));
   eleventyConfig.addTransform("web-video", (html, path) => (path && path.endsWith(".html")) ? html.replace(/(<source src=")(https:\/\/files\.dcsocialcollective\.com\/video\/[A-Za-z0-9._-]+\.mp4)"/g, (m, a, u) => a + (webCopies.has(webName(u)) ? u.replace("/video/", "/video/web/") : u) + '"' + (hlsCopies.has(webName(u)) ? ' data-hls="' + webName(u) + '"' : "")) : html);
+  // Partner links carry tracking tags so the partner's own analytics can tell which visits and orders came from
+  // this site. A link that already has tags is left alone.
+  eleventyConfig.addFilter("tagged", (u, utm, content) => (!u || !utm || /[?&]utm_/.test(u)) ? u : u + (u.includes("?") ? "&" : "?") + utm + (content ? "&utm_content=" + String(content).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") : ""));
   eleventyConfig.addFilter("head", (a, n) => (a || []).slice(0, n));
   eleventyConfig.addFilter("md", (t) => mdlib.render(t || ""));
   eleventyConfig.addPlugin(HtmlBasePlugin);

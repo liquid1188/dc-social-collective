@@ -222,5 +222,10 @@
   [].forEach.call(S,function(s){var v=s.parentNode;['pointerenter','touchstart','focus','play'].forEach(function(ev){v.addEventListener(ev,function(){arm(v)},{passive:true})})});
 })();
 </script>
+<script>
+/* Counts clicks on sponsor and partner links in our own Google Analytics, as
+   the event partner_click, so we can see how many people we send them. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-partner]');if(!a||typeof gtag!=='function')return;gtag('event','partner_click',{partner:a.getAttribute('data-partner'),link:a.getAttribute('data-partner-link'),link_url:a.href});});
+</script>
 </body>
 </html>

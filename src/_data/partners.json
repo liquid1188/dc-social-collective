@@ -8,7 +8,8 @@
     "heading": "Cowboy boots, made to your measurements",
     "text": "Vaquero Volcán makes custom boots by hand in Guatemala. Pick a design, choose the toe, sole, and liner, send your measurements, and they build the pair around your feet.",
     "button": "Pick your design",
-    "buttonUrl": "https://www.vaquerovolcan.com/category/all-products?utm_source=dcsocialcollective&utm_medium=website&utm_campaign=vaquero_volcan_partner&utm_content=pick_your_design",
+    "buttonUrl": "https://www.vaquerovolcan.com/category/all-products",
+    "utm": "utm_source=dcsocialcollective&utm_medium=website&utm_campaign=vaquero_volcan_partner",
     "items": [
       {
         "name": "El Vaquero",
@@ -32,6 +33,7 @@
       }
     ]
   },
+  "eyebrow": "Our sponsor",
   "heading": "Sound by Red Line Rentals",
   "lede": "Every speaker, microphone and mixer at a DSC night comes from Red Line Rentals. If you are putting on something of your own, they are who we call.",
   "linkLabel": "Visit Red Line Rentals",
