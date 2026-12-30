@@ -2,7 +2,7 @@
   "heading": "Press",
   "lede": "What writers and editors have said about DC Social Collective, and how to reach us if you are working on a story.",
   "sectionHeading": "In the news",
-  "sectionLede": "Every article written about the collective, newest first.",
+  "sectionLede": "Features about the collective, newest first.",
   "homeHeading": "In the news",
   "homeLink": "All coverage",
   "logosHeading": "As seen in",
@@ -16,6 +16,22 @@
       "hc": 24
     },
     {
+      "name": "Vanity Fair Italia",
+      "logo": "/images/press/logos/vanity-fair.svg",
+      "url": "https://www.vanityfair.it/article/nessuno-vuole-uscire-con-i-giovani-conservatori-di-washington-la-solitudine-dei-single-pro-trump-nella-capitale-democratica",
+      "h": 30,
+      "hp": 30,
+      "hc": 22
+    },
+    {
+      "name": "The Boston Globe",
+      "logo": "/images/press/logos/boston-globe.svg",
+      "url": "https://www.bostonglobe.com/2025/10/28/lifestyle/maga-singles-dating-washington/",
+      "h": 32,
+      "hp": 32,
+      "hc": 24
+    },
+    {
       "name": "National Catholic Register",
       "logo": "/images/press/logos/ncregister.svg",
       "url": "https://www.ncregister.com/features/dc-social-collective-builds-young-adult-community",
@@ -26,18 +42,18 @@
     {
       "name": "EWTN",
       "logo": "/images/press/logos/ewtn.svg",
-      "url": "https://ewtn.co.uk/article-faith-through-friendship-how-dc-social-collective-is-building-young-adult-community-in-the-nations-capital/",
+      "url": "https://ondemand.ewtn.com/Home/Play/en/~OI20251115",
       "h": 52,
       "hp": 54,
       "hc": 32
     },
     {
-      "name": "RSVPify",
-      "logo": "/images/press/logos/rsvpify.svg",
-      "url": "https://rsvpify.com/case-studies/dc-social/",
-      "h": 42,
-      "hp": 46,
-      "hc": 30
+      "name": "Folha de S.Paulo",
+      "logo": "/images/press/logos/folha.svg",
+      "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
+      "h": 24,
+      "hp": 24,
+      "hc": 20
     }
   ],
   "items": [
@@ -61,21 +77,145 @@
     },
     {
       "title": "'Faith Through Friendship': How DC Social Collective Is Building Young-Adult Community in the Nation's Capital",
-      "publication": "EWTN",
+      "publication": "National Catholic Register",
       "date": "2025-07-05",
-      "url": "https://ewtn.co.uk/article-faith-through-friendship-how-dc-social-collective-is-building-young-adult-community-in-the-nations-capital/",
+      "url": "https://www.ncregister.com/features/dc-social-collective-builds-young-adult-community",
       "image": "/images/press/faith-through-friendship.jpg",
       "byline": "Andrew Likoudis",
       "summary": "A feature on how a pandemic-era idea grew into a community of more than 4,000 young adults across DC, Maryland, and Virginia."
     },
     {
-      "title": "DC Social Collective case study",
-      "publication": "RSVPify",
-      "date": "",
-      "url": "https://rsvpify.com/case-studies/dc-social/",
-      "image": "/images/gallery/04.jpg",
-      "byline": "",
-      "summary": "How the collective fills rooms of a few hundred young adults, month after month."
+      "title": "Young adult groups in the Arlington diocese promote faith and fellowship",
+      "publication": "Arlington Catholic Herald",
+      "date": "2023-07-12",
+      "url": "https://www.catholicherald.com/article/local/young-adult-groups-in-the-arlington-diocese-promote-faith-and-fellowship/",
+      "image": "",
+      "byline": "Anna Harvey",
+      "summary": "The diocesan paper on the young adult groups of Northern Virginia, with the collective two years in and drawing more than 150 people a night."
+    }
+  ],
+  "moreHeading": "More coverage",
+  "moreLede": "On the radio, in papers abroad, and where the stories ran again.",
+  "more": [
+    {
+      "heading": "Radio",
+      "note": "",
+      "links": [
+        {
+          "publication": "EWTN Radio",
+          "title": "Conversations with Consequences: Christopher Byrne",
+          "date": "2025-11-15",
+          "url": "https://ondemand.ewtn.com/Home/Play/en/~OI20251115",
+          "note": "Ashley McGuire talks with our founder about Catholic community and fellowship in Washington.",
+          "lang": ""
+        },
+        {
+          "publication": "The Catholic Association",
+          "title": "Conversations with Consequences, episode 343",
+          "date": "2025-11-14",
+          "url": "https://thecatholicassociation.org/radio/ep-343-dr-sophia-aguirre-on-catholic-international-university-ai-veterans-day-with-michele-mcaloon-a-look-at-new-usccb-leadership-dcs-catholic-young-adult-scene/",
+          "note": "The same interview from the show's producer, with a transcript.",
+          "lang": ""
+        }
+      ]
+    },
+    {
+      "heading": "International coverage",
+      "note": "Written abroad from the Washington Post's reporting.",
+      "links": [
+        {
+          "publication": "Vanity Fair Italia",
+          "title": "Nessuno vuole uscire con i giovani conservatori di Washington",
+          "date": "2025-11-01",
+          "url": "https://www.vanityfair.it/article/nessuno-vuole-uscire-con-i-giovani-conservatori-di-washington-la-solitudine-dei-single-pro-trump-nella-capitale-democratica",
+          "note": "In Italian, by Monica Coviello. On the collective's dances and seasonal parties, and the couples who met there.",
+          "lang": "it"
+        },
+        {
+          "publication": "Artículo 14",
+          "title": "“Make America Hot Again”: las solteras de MAGA no ligan en Washington",
+          "date": "2025-11-01",
+          "url": "https://www.articulo14.es/internacional/make-america-hot-again-las-solteras-de-maga-no-ligan-en-washington-20251101.html",
+          "note": "In Spanish, by Paula F. Peña.",
+          "lang": "es"
+        },
+        {
+          "publication": "Open",
+          "title": "I giovani Maga che non trovano coetanei con cui uscire",
+          "date": "2025-10-31",
+          "url": "https://www.open.online/2025/10/31/giovani-maga-cuore-infranto-difficolta-conservatori-amore-washington/",
+          "note": "In Italian, by Davide Aldrigo.",
+          "lang": "it"
+        },
+        {
+          "publication": "TGCOM24",
+          "title": "I pro-Trump faticano a trovare l’amore a Washington",
+          "date": "2025-10-31",
+          "url": "https://www.tgcom24.mediaset.it/mondo/pro-trump-dating-washington_105344872-202502k.shtml",
+          "note": "In Italian.",
+          "lang": "it"
+        }
+      ]
+    },
+    {
+      "heading": "Reprints and translations",
+      "note": "",
+      "links": [
+        {
+          "publication": "The Boston Globe",
+          "title": "MAGA singles are looking for love in Washington. It’s a challenge.",
+          "date": "2025-10-28",
+          "url": "https://www.bostonglobe.com/2025/10/28/lifestyle/maga-singles-dating-washington/",
+          "note": "The Washington Post story, as it ran in the Globe.",
+          "lang": ""
+        },
+        {
+          "publication": "Folha de S.Paulo",
+          "title": "Achar namorado vira desafio para trumpistas em Washington",
+          "date": "2025-10-29",
+          "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
+          "note": "The Washington Post story in Portuguese.",
+          "lang": "pt"
+        },
+        {
+          "publication": "Beliefnet",
+          "title": "MAGA Singles Are Looking For Love in Washington. It’s a Challenge.",
+          "date": "2025-11-12",
+          "url": "https://www.beliefnet.com/love-family/maga-singles-are-looking-for-love-in-washington.aspx",
+          "note": "The Washington Post story, reprinted.",
+          "lang": ""
+        },
+        {
+          "publication": "EWTN Great Britain",
+          "title": "‘Faith Through Friendship’: How DC Social Collective Is Building Young-Adult Community in the Nation’s Capital",
+          "date": "",
+          "url": "https://ewtn.co.uk/article-faith-through-friendship-how-dc-social-collective-is-building-young-adult-community-in-the-nations-capital/",
+          "note": "The National Catholic Register feature, republished.",
+          "lang": ""
+        }
+      ]
+    },
+    {
+      "heading": "Event industry",
+      "note": "",
+      "links": [
+        {
+          "publication": "RSVPify",
+          "title": "DC Social Collective case study",
+          "date": "",
+          "url": "https://rsvpify.com/case-studies/dc-social/",
+          "note": "How the collective fills rooms of a few hundred young adults, month after month.",
+          "lang": ""
+        },
+        {
+          "publication": "RSVPify",
+          "title": "Event Spotlight: DC Social Collective",
+          "date": "2024-10-01",
+          "url": "https://rsvpify.com/event-spotlight/dc-social/",
+          "note": "A look at the Harvest Moon Barn Dance at Whiffletree Farm.",
+          "lang": ""
+        }
+      ]
     }
   ],
   "contactHeading": "Working on a story?",

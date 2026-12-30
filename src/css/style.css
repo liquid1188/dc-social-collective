@@ -484,6 +484,25 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .news .read { font-weight: 600; color: var(--coral-dark); font-size: .95rem; }
 .news .read::after { content: " →"; }
 .band.navy .news a { background: rgba(255,255,255,.06); }
+/* Press page: the plain list under the feature cards. */
+.coverage { margin-top: 3.5rem; }
+.coverage > h2 { margin: 0 0 .4rem; }
+.coverage > .lede { margin: 0 0 .5rem; max-width: none; text-wrap: balance; }
+.coverage-group { margin-top: 2rem; }
+.coverage-group h3 { font-size: 1.2rem; margin: 0 0 .3rem; }
+.coverage-note { font-size: .95rem; color: var(--ink-2); margin: 0 0 .4rem; }
+.coverage ul { list-style: none; margin: .6rem 0 0; padding: 0; border-top: 1px solid rgba(18,32,58,.15); }
+.coverage li { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: .2rem 1.5rem; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid rgba(18,32,58,.15); }
+.coverage .cpub { font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--coral-dark); }
+.coverage .cmain { min-width: 0; }
+.coverage .cmain a { font-family: var(--display); font-weight: 700; font-size: 1.08rem; line-height: 1.3; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.coverage .cmain a:hover, .coverage .cmain a:focus-visible { color: var(--coral-dark); text-decoration: underline; }
+.coverage .cnote { display: block; font-size: .95rem; color: var(--ink-2); margin-top: .15rem; }
+.coverage .cdate { font-size: .9rem; color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 760px) {
+  .coverage li { grid-template-columns: minmax(0, 1fr); }
+  .coverage .cdate:empty { display: none; }
+}
 @media (max-width: 900px) { .news.three { grid-template-columns: 1fr; } }
 
 /* Download a photo */
@@ -550,6 +569,12 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .pubstrip li img { height: 54px; max-width: 200px; width: auto; object-fit: contain; display: block; opacity: .9; transition: opacity .15s; }
 .pubstrip a { text-decoration: none; color: inherit; }
 .pubstrip a:hover img { opacity: 1; }
+/* Six marks stacked one per row made a phone screen of nothing but logos. */
+@media (max-width: 560px) {
+  .pubstrip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.4rem; }
+  .pubstrip li { min-height: 50px; min-width: 0; }
+  .pubstrip li img { max-width: 100%; max-height: 40px; }
+}
 
 /* Booking form, served by RSVPify inside the page */
 /* With the RSVPify welcome step off, the form comes in around 760px tall.
@@ -561,28 +586,26 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 /* As seen in */
 .logos-band { padding: 2rem 0 2.2rem; }
 .logos-band .eyebrow { color: rgba(255,255,255,.55); text-align: center; margin-bottom: 1rem; }
-.logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.2rem; }
-.logos li { font-family: var(--display); font-weight: 700; font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: rgba(255,255,255,.9); }
+.logos { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; max-width: 1120px; }
+.logos li { font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 1.5vw, 1.3rem); color: var(--ink-2); text-align: center; }
 /* Taller than it needs to be for a one-line wordmark, because the Register is
    a stacked lockup and needs the height before its type matches the others. */
-.logos li { display: flex; align-items: center; justify-content: center; height: 74px; background: #fff; border-radius: 10px; padding: .6rem 1rem; box-shadow: 0 10px 24px -20px rgba(0,0,0,.6); }
+.logos li { display: flex; align-items: center; justify-content: center; min-width: 0; height: 74px; background: #fff; border-radius: 10px; padding: .6rem .9rem; box-shadow: 0 10px 24px -20px rgba(0,0,0,.6); }
+.logos li a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 /* These SVGs carry a viewBox but no width or height, so they need a definite
-   height or they collapse to nothing. max-width keeps the wide ones in line. */
-/* Base size; press.json overrides max-height per logo so the aspect ratios
-   stop deciding how big each one looks. */
-.logos li img { height: var(--h, 40px); max-width: 200px; width: auto; object-fit: contain; display: block; }
-/* Phones: four tiles in a row, each logo scaled to fit, never a stack. */
-@media (max-width: 700px) {
-  .logos { flex-wrap: nowrap; gap: .5rem; }
-  .logos li { flex: 1 1 0; min-width: 0; height: 56px; padding: .4rem .5rem; border-radius: 8px; }
-  .logos li img { height: calc(var(--h, 40px) * .62); max-width: 100%; }
-}
-@media (max-width: 400px) {
-  .logos li { height: 50px; padding: .35rem .4rem; }
-  .logos li img { height: calc(var(--h, 40px) * .54); }
+   height or they collapse to nothing. press.json sets the height per logo so
+   the aspect ratios stop deciding how big each one looks, and max-width keeps
+   a long wordmark inside its tile. */
+.logos li img { height: var(--h, 40px); max-width: 100%; width: auto; object-fit: contain; display: block; }
+/* Six across, then three, then two. Never one long stack. */
+@media (max-width: 900px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; max-width: 620px; } }
+@media (max-width: 560px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .logos li { height: 64px; padding: .5rem .8rem; border-radius: 8px; }
+  .logos li img { height: calc(var(--h, 40px) * .85); }
 }
 .logos a { color: inherit; text-decoration: none; }
-.logos a:hover { color: var(--amber); }
+.logos a:hover { color: var(--coral-dark); }
 
 /* Chris beside his signature */
 .signature { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.6rem; }

@@ -393,6 +393,8 @@ collections:
               - { name: logo, label: Logo, widget: image, required: false, hint: "Optional. The strip is dark, so a white or light version of the logo works best. The name is used when there is no logo." }
               - { name: url, label: Link to the article, required: false }
               - { name: hc, label: Logo height on article cards, widget: number, required: false, hint: "Pixels, usually 24 to 34. Make a wide wordmark smaller and a stacked logo bigger so they look the same weight." }
+              - { name: h, label: Logo height on the homepage strip, widget: number, required: false, hint: "Pixels, usually 24 to 54. A long one-line wordmark needs less, a stacked logo more." }
+              - { name: hp, label: Logo height on the press page strip, widget: number, required: false, hint: "Pixels, usually 24 to 54." }
           - name: items
             label: Articles
             widget: list
@@ -406,6 +408,28 @@ collections:
               - { name: image, label: Preview photo, widget: image, required: false, hint: "Optional. The photo shown beside the headline. A wide shot works best. Leave it empty and only the words show." }
               - { name: byline, label: Written by, required: false, hint: "Optional." }
               - { name: summary, label: One line about the article, widget: text, required: false, hint: "Optional. Your own words, not a quote from the article." }
+          - { name: moreHeading, label: Heading above the longer list, required: false }
+          - { name: moreLede, label: Line under that heading, required: false }
+          - name: more
+            label: More coverage
+            widget: list
+            required: false
+            summary: "{{fields.heading}}"
+            hint: "The plain list under the articles: radio, coverage abroad, reprints. Each group has its own heading. Remove every group and the list disappears."
+            fields:
+              - { name: heading, label: Group heading }
+              - { name: note, label: Line under the heading, required: false }
+              - name: links
+                label: Links
+                widget: list
+                summary: "{{fields.publication}} · {{fields.title}}"
+                fields:
+                  - { name: publication, label: Publication }
+                  - { name: title, label: Headline or name of the piece }
+                  - { name: url, label: Link }
+                  - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false, hint: "Optional." }
+                  - { name: note, label: One line about it, required: false, hint: "Optional. Say if it is a reprint or a translation." }
+                  - { name: lang, label: Language code, required: false, hint: "Optional. Two letters when the headline is not in English, for example it, es or pt." }
           - { name: contactHeading, label: Heading on the press inquiries block }
           - { name: contactBody, label: Paragraph on the press inquiries block, widget: text }
           - { name: pressStripHeading, label: Line above the list of publications, hint: "The publications are pulled from the articles above, so the list is never out of date." }

@@ -29,6 +29,27 @@ description: "Articles about DC Social Collective, and how to reach us if you ar
       </li>
     {%- endfor %}
     </ul>
+    {%- if press.more and press.more.length %}
+    <div class="coverage" id="more-coverage">
+      <h2>{{ press.moreHeading }}</h2>
+      {%- if press.moreLede %}<p class="lede">{{ press.moreLede }}</p>{% endif %}
+      {%- for g in press.more %}{% if g.links and g.links.length %}
+      <div class="coverage-group">
+        <h3>{{ g.heading }}</h3>
+        {%- if g.note %}<p class="coverage-note">{{ g.note }}</p>{% endif %}
+        <ul>
+        {%- for a in g.links %}
+          <li>
+            <span class="cpub">{{ a.publication }}</span>
+            <span class="cmain"><a href="{{ a.url }}" rel="noopener"{% if a.lang %} lang="{{ a.lang }}" hreflang="{{ a.lang }}"{% endif %}>{{ a.title }}</a>{% if a.note %}<span class="cnote">{{ a.note }}</span>{% endif %}</span>
+            <span class="cdate">{% if a.date %}{{ a.date | fullDate }}{% endif %}</span>
+          </li>
+        {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+    {%- endif %}
   </div>
 </section>
 <section class="band paper" id="inquiries">
