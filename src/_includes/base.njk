@@ -186,5 +186,49 @@
 <script>(function(){try{var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());document.querySelectorAll('[data-until]').forEach(function(el){if(el.getAttribute('data-until')<t)el.remove()})}catch(e){}})();</script>
 <script>(function(){var K='lsw-desktop',m=document.querySelector('meta[name="viewport"]');if(!m)return;var orig=m.getAttribute('content')||'width=device-width, initial-scale=1',on=sessionStorage.getItem(K)==='1',mobile=window.matchMedia('(max-width: 900px)').matches;if(!mobile&&!on)return;function apply(){m.setAttribute('content',on?'width=1200':orig)}apply();var a=document.createElement('a');a.href='#';a.className='view-desktop';a.textContent=on?'View mobile version':'View desktop version';a.style.cssText='display:block;text-align:center;font:inherit;font-size:.85rem;padding:1rem 1rem 1.25rem;opacity:.7;text-decoration:underline;color:inherit';a.addEventListener('click',function(e){e.preventDefault();on=!on;sessionStorage.setItem(K,on?'1':'0');apply();a.textContent=on?'View mobile version':'View desktop version';window.scrollTo(0,0)});var f=document.querySelector('footer');(f||document.body).appendChild(a)})();</script>
 {% include "w3f.njk" %}
+<script>
+/* Highest resolution the viewer can really play. Every player starts on its
+   1080p copy. Where the screen shows more than 1080p, the device says it can
+   decode 4K smoothly and the connection is not a slow or metered one, the
+   player is switched to the 4K original before anything is fetched. If that
+   then stalls, it drops back to 1080p at the same spot and the rest of the
+   visit stays on 1080p. */
+(function(){
+  var S=[].slice.call(document.querySelectorAll('video > source[data-hi]'));
+  if(!S.length)return;
+  try{if(sessionStorage.getItem('dsc-video-low'))return;}catch(e){}
+  var c=navigator.connection||{};
+  if(c.saveData||(c.effectiveType&&c.effectiveType!=='4g')||(c.downlink&&c.downlink<8))return;
+  if(Math.min(screen.width,screen.height)*(window.devicePixelRatio||1)<1400)return;
+  var mc=navigator.mediaCapabilities;
+  if(!(mc&&mc.decodingInfo))return;
+  mc.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640033"',width:3840,height:2160,bitrate:45000000,framerate:30}}).then(function(r){
+    if(r&&r.supported&&r.smooth)S.forEach(arm);
+  }).catch(function(){});
+  function arm(s){
+    var v=s.parentNode,lo=s.getAttribute('src'),hi=s.getAttribute('data-hi');
+    if(!v.paused||v.currentTime>0)return;
+    var stalls=0,started=0,sought=0,timer=0,done=false;
+    function watch(ms){clearTimeout(timer);timer=setTimeout(function(){if(!v.paused&&v.readyState<3)down();},ms);}
+    function down(){
+      if(done)return;done=true;clearTimeout(timer);
+      try{sessionStorage.setItem('dsc-video-low','1');}catch(e){}
+      var t=v.currentTime,was=!v.paused;
+      s.setAttribute('src',lo);v.load();
+      v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{if(t>0)v.currentTime=t;}catch(e){}if(was){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+      if(was){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    }
+    s.setAttribute('src',hi);v.load();
+    v.addEventListener('play',function(){if(done)return;if(!started){started=Date.now();watch(8000);}});
+    v.addEventListener('playing',function(){clearTimeout(timer);});
+    v.addEventListener('seeking',function(){sought=Date.now();});
+    v.addEventListener('waiting',function(){
+      if(done||!started||v.seeking||Date.now()-sought<4000)return;
+      if(v.currentTime>0.5&&++stalls>=2)down();else watch(5000);
+    });
+    v.addEventListener('error',down);s.addEventListener('error',down);
+  }
+})();
+</script>
 </body>
 </html>
