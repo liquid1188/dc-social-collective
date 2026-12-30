@@ -11,13 +11,16 @@ export default function (eleventyConfig) {
   const webCopies = new Set(JSON.parse(fs.readFileSync("src/_data/webvideos.json", "utf8")));
   const webName = (u) => ((u || "").match(/^https:\/\/files\.dcsocialcollective\.com\/video\/([A-Za-z0-9._-]+)\.mp4$/) || [])[1];
   eleventyConfig.addFilter("fourK", (u) => (webCopies.has(webName(u)) && /-4k(-v\d+)?$/.test(webName(u))) ? u : "");
-  eleventyConfig.addTransform("web-video", (html, path) => (path && path.endsWith(".html")) ? html.replace(/(<source src=")(https:\/\/files\.dcsocialcollective\.com\/video\/[A-Za-z0-9._-]+\.mp4)"/g, (m, a, u) => webCopies.has(webName(u)) ? a + u.replace("/video/", "/video/web/") + '"' + (/-4k(-v\d+)?$/.test(webName(u)) ? ' data-hi="' + u + '"' : "") : m) : html);
+  // Videos with adaptive copies (video/hls/<name>/ in R2: 4K, 1440p, 1080p, 720p, 480p) are marked data-hls; the
+  // player script in base.njk then streams the sharpest copy the screen and connection can take. The MP4 stays as the fallback.
+  const hlsCopies = new Set(JSON.parse(fs.readFileSync("src/_data/hlsvideos.json", "utf8")));
+  eleventyConfig.addTransform("web-video", (html, path) => (path && path.endsWith(".html")) ? html.replace(/(<source src=")(https:\/\/files\.dcsocialcollective\.com\/video\/[A-Za-z0-9._-]+\.mp4)"/g, (m, a, u) => a + (webCopies.has(webName(u)) ? u.replace("/video/", "/video/web/") : u) + '"' + (hlsCopies.has(webName(u)) ? ' data-hls="' + webName(u) + '"' : "")) : html);
   eleventyConfig.addFilter("head", (a, n) => (a || []).slice(0, n));
   eleventyConfig.addFilter("md", (t) => mdlib.render(t || ""));
   eleventyConfig.addPlugin(HtmlBasePlugin);
   // Link-preview cards for shared links, rebuilt on every deploy.
   eleventyConfig.on("eleventy.after", async ({ dir }) => { try { await buildOgCards(dir.output); } catch (e) { console.warn("[og]", e.message); } });
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/admin": "admin", "src/images": "images", "src/video": "video", "src/_redirects": "_redirects", "src/_headers": "_headers", "src/og": "og" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/admin": "admin", "src/images": "images", "src/video": "video", "src/_redirects": "_redirects", "src/_headers": "_headers", "src/og": "og" });
   // Browsers, search results, and bookmark tools ask for these at the site root
   // no matter what the page says, so keep copies there too.
   eleventyConfig.addPassthroughCopy({ "src/images/favicon.ico": "favicon.ico", "src/images/apple-touch-icon.png": "apple-touch-icon.png" });

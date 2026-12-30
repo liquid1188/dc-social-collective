@@ -230,5 +230,35 @@
   }
 })();
 </script>
+<script>
+/* Adaptive video. A video whose <source> carries data-hls has 4K, 1440p, 1080p, 720p and 480p copies. Safari
+   streams them itself; other browsers use hls.js, loaded only when someone reaches for a video. The player picks
+   the sharpest copy the screen and connection can take. If anything fails, the MP4 source plays instead. */
+(function(){
+  var S=document.querySelectorAll('source[data-hls]');if(!S.length)return;
+  var probe=document.createElement('video'),apple=/Apple/.test(navigator.vendor||'');
+  var nat=apple&&!!probe.canPlayType('application/vnd.apple.mpegurl');
+  if(!nat&&!(window.MediaSource||window.ManagedMediaSource))return;
+  var q=null;
+  function lib(cb){if(window.Hls)return cb();if(q){q.push(cb);return}q=[cb];var s=document.createElement('script');s.src='/js/hls.min.js';s.onload=function(){var a=q;q=[];a.forEach(function(f){f()})};s.onerror=function(){q=[]};document.head.appendChild(s)}
+  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function back(v){var was=v._want;if(v._hls){try{v._hls.destroy()}catch(e){}v._hls=null}v._off=true;v.removeAttribute('src');v.load();if(was)play(v)}
+  function arm(v){
+    if(v._armed||v._off)return;v._armed=true;
+    var n=v.querySelector('source[data-hls]').getAttribute('data-hls');
+    v.addEventListener('play',function(){v._want=true});v.addEventListener('pause',function(){if(!v.seeking&&v.readyState>1)v._want=false});
+    if(nat){v.addEventListener('error',function(){if(!v._off&&v.getAttribute('src'))back(v)});var was=!v.paused;v.src='https://files.dcsocialcollective.com/video/hls/'+n+'/master.m3u8';if(was)play(v);return}
+    lib(function(){
+      if(!window.Hls||!Hls.isSupported()||v._off)return;
+      var want=!v.paused||v._want,h=new Hls({autoStartLoad:false,capLevelToPlayerSize:true,maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:20});
+      v._hls=h;var started=false;function go(){if(!started){started=true;h.startLoad(-1)}}
+      h.on(Hls.Events.ERROR,function(e,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!v._rec){v._rec=true;h.recoverMediaError();return}back(v)});
+      h.on(Hls.Events.MEDIA_ATTACHED,function(){v.addEventListener('play',go);if(want||v._want){go();play(v)}});
+      h.loadSource('/v/'+n+'/master.m3u8');h.attachMedia(v);
+    });
+  }
+  [].forEach.call(S,function(s){var v=s.parentNode;['pointerenter','touchstart','focus','play'].forEach(function(ev){v.addEventListener(ev,function(){arm(v)},{passive:true})})});
+})();
+</script>
 </body>
 </html>
