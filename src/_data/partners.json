@@ -1,4 +1,36 @@
 {
+  "feature": {
+    "show": true,
+    "eyebrow": "Our partner",
+    "name": "Vaquero Volcán",
+    "logo": "/images/partners/vaquero-volcan/logo.png",
+    "url": "https://www.vaquerovolcan.com/",
+    "heading": "Cowboy boots, made to your measurements",
+    "text": "Vaquero Volcán makes custom boots by hand in Guatemala. Pick a design, choose the toe, sole, and liner, send your measurements, and they build the pair around your feet.",
+    "button": "Design your boots",
+    "items": [
+      {
+        "name": "El Vaquero",
+        "image": "/images/partners/vaquero-volcan/el-vaquero.webp",
+        "url": "https://www.vaquerovolcan.com/product-page/el-vaquero"
+      },
+      {
+        "name": "Texas Spring",
+        "image": "/images/partners/vaquero-volcan/texas-spring.webp",
+        "url": "https://www.vaquerovolcan.com/product-page/texas-spring"
+      },
+      {
+        "name": "Midnight Outlaw",
+        "image": "/images/partners/vaquero-volcan/midnight-outlaw.webp",
+        "url": "https://www.vaquerovolcan.com/product-page/midnight-outlaw"
+      },
+      {
+        "name": "Sunflower Meadow",
+        "image": "/images/partners/vaquero-volcan/sunflower-meadow.webp",
+        "url": "https://www.vaquerovolcan.com/product-page/sunflower-meadow"
+      }
+    ]
+  },
   "heading": "Sound by Red Line Rentals",
   "lede": "Every speaker, microphone and mixer at a DSC night comes from Red Line Rentals. If you are putting on something of your own, they are who we call.",
   "linkLabel": "Visit Red Line Rentals",

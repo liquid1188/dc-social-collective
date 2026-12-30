@@ -17,7 +17,7 @@ description: "Videos from DC Social Collective nights: balls, barn dances, salsa
       {%- if (v.portrait and not inShorts) or (inShorts and not v.portrait) %}<span class="video-blur" style="background-image:url('{{ vposter }}')" aria-hidden="true"></span>{% endif %}
       <video controls playsinline preload="none" poster="{{ vposter }}" width="{{ 720 if v.portrait else 1280 }}" height="{{ 1280 if v.portrait else 720 }}"><source src="{{ vsrc }}" type="video/mp4"></video>
     </div>
-    <figcaption><strong>{{ v.title }}</strong>{% if not inShorts %}<br>{{ v.where }}{% endif %}{% if v.credit %}{% if inShorts %}<br>Video by {{ v.credit }}{% else %}. Video by {{ v.credit }}{% endif %}{% endif %}{% if not inShorts %}.{% endif %}</figcaption>
+    <figcaption><strong>{{ v.title }}</strong>{% if not inShorts %}<br>{{ v.where }}{% endif %}{% if v.credit %}{% if inShorts %}<br>Video by {{ v.credit }}{% else %}. Video by {{ v.credit }}{% endif %}{% endif %}{% if not inShorts %}.{% endif %}{% if vsrc | fourK %} <a class="figure-4k" href="{{ vsrc }}">Open in 4K</a>{% endif %}</figcaption>
   </figure>
 {%- endmacro %}
 {#- Order is by date, newest first; compilations with no single night (date

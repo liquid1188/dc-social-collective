@@ -1,8 +1,15 @@
+import fs from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import { buildOgCards } from "./scripts/og-cards.js";
 const mdlib = markdownIt({ html: true, typographer: true });
 export default function (eleventyConfig) {
+  // Players get a 1080p copy (files under video/web/ in R2) wherever one has been made: 4K at 25 to 60 Mbps
+  // stalls on phones, and TV browsers cannot decode an upright 4K file at all. The 4K file stays one tap away.
+  const webCopies = new Set(JSON.parse(fs.readFileSync("src/_data/webvideos.json", "utf8")));
+  const webName = (u) => ((u || "").match(/^https:\/\/files\.dcsocialcollective\.com\/video\/([A-Za-z0-9._-]+)\.mp4$/) || [])[1];
+  eleventyConfig.addFilter("fourK", (u) => (webCopies.has(webName(u)) && /-4k(-v\d+)?$/.test(webName(u))) ? u : "");
+  eleventyConfig.addTransform("web-video", (html, path) => (path && path.endsWith(".html")) ? html.replace(/(<source src=")(https:\/\/files\.dcsocialcollective\.com\/video\/[A-Za-z0-9._-]+\.mp4)"/g, (m, a, u) => webCopies.has(webName(u)) ? a + u.replace("/video/", "/video/web/") + '"' : m) : html);
   eleventyConfig.addFilter("head", (a, n) => (a || []).slice(0, n));
   eleventyConfig.addFilter("md", (t) => mdlib.render(t || ""));
   eleventyConfig.addPlugin(HtmlBasePlugin);

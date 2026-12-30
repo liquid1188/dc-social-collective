@@ -525,6 +525,29 @@ collections:
         media_folder: /src/images/partners
         public_folder: /images/partners
         fields:
+          - name: feature
+            label: Featured partner
+            widget: object
+            collapsed: true
+            hint: "The partner ad on the homepage, with a logo, a few products and a button."
+            fields:
+              - { name: show, label: Show on the homepage, widget: boolean, default: true }
+              - { name: eyebrow, label: Small line above }
+              - { name: name, label: Partner name }
+              - { name: logo, label: Logo, widget: image }
+              - { name: url, label: Link }
+              - { name: heading, label: Heading }
+              - { name: text, label: Paragraph, widget: text }
+              - { name: button, label: Button }
+              - name: items
+                label: Products
+                widget: list
+                label_singular: product
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Name }
+                  - { name: image, label: Photo, widget: image, hint: "A square photo on a white background looks best." }
+                  - { name: url, label: Link, required: false }
           - { name: heading, label: Heading }
           - { name: lede, label: Paragraph, widget: text }
           - { name: linkLabel, label: Link text }

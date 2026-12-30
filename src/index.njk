@@ -194,6 +194,25 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
   </div>
 </section>
 {%- endif %}
+{%- set pf = partners.feature %}
+{%- if pf and pf.show %}
+<section class="band boots-band" id="vaquero-volcan">
+  <div class="wrap boots">
+    <div class="boots-copy">
+      <p class="eyebrow">{{ pf.eyebrow }}</p>
+      {%- if pf.logo %}<a href="{{ pf.url }}" target="_blank" rel="noopener"><img class="boots-logo" src="{{ pf.logo }}" alt="{{ pf.name }}" loading="lazy" width="900" height="840"></a>{% endif %}
+      <h2>{{ pf.heading }}</h2>
+      <p class="lede">{{ pf.text }}</p>
+      <a class="btn" href="{{ pf.url }}" target="_blank" rel="noopener">{{ pf.button }}</a>
+    </div>
+    <ul class="boots-row">
+    {%- for b in pf.items %}
+      <li><a href="{{ b.url or pf.url }}" target="_blank" rel="noopener"><img src="{{ b.image }}" alt="{{ b.name }} boots" loading="lazy" width="1000" height="1000"><span>{{ b.name }}</span></a></li>
+    {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
 {%- if partners.items | length %}
 {#- The logo is a black wordmark on transparency, so this band stays on paper:
     on the navy it all but disappears. #}

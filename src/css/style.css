@@ -508,7 +508,7 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
    on a desktop: five across the top, four beneath. */
 .venues { list-style: none; margin: 1rem auto 0; padding: 0; display: grid; gap: 1rem; }
 .venues.top { margin-top: 2rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.venues:not(.top) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 872px; }
+.venues:not(.top) { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
 .venues.top li { height: 112px; padding: 1rem 1.3rem; }
 .venues.top li:not(:has(img)) { font-size: 1.15rem; }
 @media (max-width: 860px) { .venues.top, .venues:not(.top) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
@@ -776,3 +776,23 @@ img.cover.portrait { width: auto; max-width: 100%; max-height: 80vh; margin-inli
 .band.navy .give-thanks { font-family: var(--display); font-style: italic; font-size: 2rem; color: var(--amber); margin: 1.4rem 0 0; }
 @media (max-width: 760px) { .give-uses ul { grid-template-columns: 1fr; } .give-uses li { aspect-ratio: 16 / 10; } }
 .team .tcontact { margin: .2rem 0 .9rem; }
+
+/* Partner feature: Vaquero Volcan boots. The boot photos are shot on white, so
+   they multiply into the cream and lose their boxes. */
+.boots-band { background: #f9f4ea; }
+.boots { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.8rem, 5vw, 4.5rem); align-items: center; }
+.boots-logo { display: block; width: 150px; height: auto; margin: .4rem 0 1.8rem; }
+.boots-copy h2 { max-width: 14ch; text-wrap: balance; }
+.boots-copy .btn { margin-top: .6rem; }
+.boots-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
+.boots-row a { display: block; text-decoration: none; color: var(--ink); text-align: center; }
+.boots-row img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; transition: transform .3s; }
+.boots-row a:hover img { transform: translateY(-6px); }
+.boots-row span { display: block; margin-top: .7rem; font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.boots-row a:hover span { color: var(--coral-dark); }
+@media (max-width: 860px) { .boots { grid-template-columns: 1fr; } .boots-copy h2 { max-width: none; } }
+@media (max-width: 400px) { .boots-row span { font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) { .boots-row img { transition: none; } .boots-row a:hover img { transform: none; } }
+/* Three across on phones: a venue left alone on the last row sits in the middle. */
+@media (max-width: 860px) { .venues-wrap .venues:not(.top) li:last-child:nth-child(5n) { grid-column: 2; } }
+.figure-4k { font-size: .85rem; }
