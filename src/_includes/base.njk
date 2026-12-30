@@ -250,9 +250,15 @@
     if(nat){v.addEventListener('error',function(){if(!v._off&&v.getAttribute('src'))back(v)});var was=!v.paused;v.src='https://files.dcsocialcollective.com/video/hls/'+n+'/master.m3u8';if(was)play(v);return}
     lib(function(){
       if(!window.Hls||!Hls.isSupported()||v._off)return;
-      var want=!v.paused||v._want,h=new Hls({autoStartLoad:false,capLevelToPlayerSize:true,abrEwmaDefaultEstimate:9e6,maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:20});
+      var want=!v.paused||v._want,h=new Hls({autoStartLoad:false,abrEwmaDefaultEstimate:9e6,maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:20});
       v._hls=h;var started=false;function go(){if(!started){started=true;h.startLoad(-1)}}
       h.on(Hls.Events.ERROR,function(e,d){if(!d.fatal)return;if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&!v._rec){v._rec=true;h.recoverMediaError();return}back(v)});
+      /* Never send more pixels than the player can show, and never fewer than 1080p unless the connection forces it.
+         Going full screen lifts the limit, and the picture sharpens from the next few seconds on. */
+      function cap(){var L=h.levels;if(!L||!L.length)return;var dpr=window.devicePixelRatio||1,ar=L[0].width/L[0].height,need=Math.min(v.clientWidth,v.clientHeight*ar)*dpr,c=L.length-1;
+        for(var i=0;i<L.length;i++){if(L[i].width>=need&&Math.min(L[i].width,L[i].height)>=1080){c=i;break}}
+        var old=h.autoLevelCapping;if(old!==c){h.autoLevelCapping=c;if(old>-1&&c>old&&started&&h.streamController&&h.streamController.nextLevelSwitch)h.streamController.nextLevelSwitch()}}
+      h.on(Hls.Events.MANIFEST_PARSED,cap);var ct=setInterval(function(){if(!v._hls){clearInterval(ct);return}if(!v.paused)cap()},1500);
       h.on(Hls.Events.MEDIA_ATTACHED,function(){v.addEventListener('play',go);if(want||v._want){go();play(v)}});
       h.loadSource('/v/'+n+'/master.m3u8');h.attachMedia(v);
     });
