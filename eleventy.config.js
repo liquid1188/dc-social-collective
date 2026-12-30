@@ -4,10 +4,9 @@ import markdownIt from "markdown-it";
 import { buildOgCards } from "./scripts/og-cards.js";
 const mdlib = markdownIt({ html: true, typographer: true });
 export default function (eleventyConfig) {
-  // Players start from a 1080p copy (files under video/web/ in R2) wherever one has been made: 4K at 25 to 60 Mbps
-  // stalls on phones, and TV browsers cannot decode an upright 4K file at all. The 4K file rides along as data-hi,
-  // and the script at the foot of base.njk switches a player to it when the screen, decoder and connection can
-  // take it, then back down if it stalls. The 4K file also stays one tap away.
+  // Every player's plain source is a 1080p MP4 (files under video/web/ in R2): the 4K originals run 25 to 60 Mbps,
+  // which stalls on phones and many TVs. Sharper playback comes from the adaptive copies marked data-hls below.
+  // The 4K original stays one tap away on the Videos page.
   const webCopies = new Set(JSON.parse(fs.readFileSync("src/_data/webvideos.json", "utf8")));
   const webName = (u) => ((u || "").match(/^https:\/\/files\.dcsocialcollective\.com\/video\/([A-Za-z0-9._-]+)\.mp4$/) || [])[1];
   eleventyConfig.addFilter("fourK", (u) => (webCopies.has(webName(u)) && /-4k(-v\d+)?$/.test(webName(u))) ? u : "");
