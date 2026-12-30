@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  {#- A recurring night and its photo album would otherwise share one page title, so each carries its date. -#}
+  {%- set tDate = "" %}
+  {%- if page.inputPath and "/events/" in page.inputPath and venue and page.date %}{% set tDate = ", " ~ (page.date | isoDate | truncate(10, true, '') | fullDate) %}{% endif %}
+  {%- if page.inputPath and "/albums/" in page.inputPath and day %}{% set tDate = " photos, " ~ (day | fullDate) %}{% endif %}
+  <title>{% if title %}{{ title }}{{ tDate }} · {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description or site.tagline }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   {% if site.setupMode or (page.url == '/merch/' and not merch.open) %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="icon" href="/images/favicon.ico?v=3" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="/images/favicon-192.png?v=3" type="image/png" sizes="192x192">
@@ -223,6 +228,8 @@
 })();
 </script>
 <script>
+/* A click on any ticket link is counted in Analytics as ticket_click, with the page it came from. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="rsvpify.com"]');if(!a||typeof gtag!=='function')return;gtag('event','ticket_click',{link_url:a.href,from_page:location.pathname});});
 /* Counts clicks on sponsor and partner links in our own Google Analytics, as
    the event partner_click, so we can see how many people we send them. */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-partner]');if(!a||typeof gtag!=='function')return;gtag('event','partner_click',{partner:a.getAttribute('data-partner'),link:a.getAttribute('data-partner-link'),link_url:a.href});});

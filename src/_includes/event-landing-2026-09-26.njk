@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"{{ title }}","startDate":"{{ page.date | isoDate | truncate(10, true, '') }}","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"{{ venue }}","address":"{{ address }}"},"organizer":{"@type":"Organization","name":"DC Social Collective","url":"{{ site.url }}"},"image":"{{ site.url }}{{ image }}"{% if tickets %},"offers":{"@type":"Offer","url":"{{ tickets }}"}{% endif %}}</script>
+<script type="application/ld+json">{{ eventLd | safe }}</script>
 <div class="wrap page-head">
   <p style="margin:0 0 .5rem"><a href="/events/" style="color:var(--coral-dark);text-decoration:none;font-weight:600">All events</a></p>
   <h1>{{ title }}</h1>
