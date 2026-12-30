@@ -539,6 +539,7 @@ collections:
               - { name: heading, label: Heading }
               - { name: text, label: Paragraph, widget: text }
               - { name: button, label: Button }
+              - { name: buttonUrl, label: Button link, required: false, hint: "Where the button goes, tracking tags included. Left empty, it goes to the partner website." }
               - name: items
                 label: Products
                 widget: list

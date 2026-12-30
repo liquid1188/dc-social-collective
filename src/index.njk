@@ -203,7 +203,7 @@ description: "Swing, salsa, country nights, and black-tie balls for young adults
       {%- if pf.logo %}<a href="{{ pf.url }}" target="_blank" rel="noopener"><img class="boots-logo" src="{{ pf.logo }}" alt="{{ pf.name }}" loading="lazy" width="900" height="840"></a>{% endif %}
       <h2>{{ pf.heading }}</h2>
       <p class="lede">{{ pf.text }}</p>
-      <a class="btn" href="{{ pf.url }}" target="_blank" rel="noopener">{{ pf.button }}</a>
+      <a class="btn" href="{{ pf.buttonUrl or pf.url }}" target="_blank" rel="noopener">{{ pf.button }}</a>
     </div>
     <ul class="boots-row">
     {%- for b in pf.items %}
