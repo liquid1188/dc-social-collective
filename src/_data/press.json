@@ -54,6 +54,14 @@
       "h": 24,
       "hp": 24,
       "hc": 20
+    },
+    {
+      "name": "RSVPify",
+      "logo": "/images/press/logos/rsvpify.svg",
+      "url": "https://rsvpify.com/case-studies/dc-social/",
+      "h": 42,
+      "hp": 46,
+      "hc": 30
     }
   ],
   "items": [
@@ -89,13 +97,22 @@
       "publication": "Arlington Catholic Herald",
       "date": "2023-07-12",
       "url": "https://www.catholicherald.com/article/local/young-adult-groups-in-the-arlington-diocese-promote-faith-and-fellowship/",
-      "image": "",
+      "image": "/images/press/st-josephs-ball-2023.jpg",
       "byline": "Anna Harvey",
       "summary": "The diocesan paper on the young adult groups of Northern Virginia, with the collective two years in and drawing more than 150 people a night."
+    },
+    {
+      "title": "DC Social Collective case study",
+      "publication": "RSVPify",
+      "date": "",
+      "url": "https://rsvpify.com/case-studies/dc-social/",
+      "image": "/images/gallery/04.jpg",
+      "byline": "",
+      "summary": "How the collective fills rooms of a few hundred young adults, month after month."
     }
   ],
   "moreHeading": "More coverage",
-  "moreLede": "On the radio, in papers abroad, and where the stories ran again.",
+  "moreLede": "",
   "more": [
     {
       "heading": "Radio",
@@ -121,7 +138,7 @@
     },
     {
       "heading": "International coverage",
-      "note": "Written abroad from the Washington Post's reporting.",
+      "note": "",
       "links": [
         {
           "publication": "Vanity Fair Italia",
@@ -199,14 +216,6 @@
       "heading": "Event industry",
       "note": "",
       "links": [
-        {
-          "publication": "RSVPify",
-          "title": "DC Social Collective case study",
-          "date": "",
-          "url": "https://rsvpify.com/case-studies/dc-social/",
-          "note": "How the collective fills rooms of a few hundred young adults, month after month.",
-          "lang": ""
-        },
         {
           "publication": "RSVPify",
           "title": "Event Spotlight: DC Social Collective",

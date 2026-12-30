@@ -586,22 +586,22 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 /* As seen in */
 .logos-band { padding: 2rem 0 2.2rem; }
 .logos-band .eyebrow { color: rgba(255,255,255,.55); text-align: center; margin-bottom: 1rem; }
-.logos { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; max-width: 1120px; }
+.logos { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; max-width: 860px; --n: 4; }
 .logos li { font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 1.5vw, 1.3rem); color: var(--ink-2); text-align: center; }
 /* Taller than it needs to be for a one-line wordmark, because the Register is
    a stacked lockup and needs the height before its type matches the others. */
-.logos li { display: flex; align-items: center; justify-content: center; min-width: 0; height: 74px; background: #fff; border-radius: 10px; padding: .6rem .9rem; box-shadow: 0 10px 24px -20px rgba(0,0,0,.6); }
+.logos li { display: flex; align-items: center; justify-content: center; min-width: 0; flex: 0 0 calc((100% - (var(--n) - 1) * .9rem) / var(--n)); height: 74px; background: #fff; border-radius: 10px; padding: .6rem .8rem; box-shadow: 0 10px 24px -20px rgba(0,0,0,.6); }
 .logos li a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 /* These SVGs carry a viewBox but no width or height, so they need a definite
    height or they collapse to nothing. press.json sets the height per logo so
    the aspect ratios stop deciding how big each one looks, and max-width keeps
    a long wordmark inside its tile. */
 .logos li img { height: var(--h, 40px); max-width: 100%; width: auto; object-fit: contain; display: block; }
-/* Six across, then three, then two. Never one long stack. */
-@media (max-width: 900px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; max-width: 620px; } }
+/* Four on the first line, three centred under them. Phones get pairs, since
+   four across leaves the wordmarks too small to read. */
 @media (max-width: 560px) {
-  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .logos li { height: 64px; padding: .5rem .8rem; border-radius: 8px; }
+  .logos { --n: 2; gap: .6rem; }
+  .logos li { flex-basis: calc((100% - .6rem) / 2); height: 64px; padding: .5rem .8rem; border-radius: 8px; }
   .logos li img { height: calc(var(--h, 40px) * .85); }
 }
 .logos a { color: inherit; text-decoration: none; }
