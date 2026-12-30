@@ -591,14 +591,14 @@ body:not(.home) .site-head { position: relative; background: var(--navy); }
 .pubstrip ul { align-items: center; gap: .9rem 2rem; }
 /* The Register artwork sits one unit from its own edges, so at 30px it read as
    shaved. Bigger, with room around it. */
-.pubstrip li img { height: 54px; max-width: 200px; width: auto; object-fit: contain; display: block; opacity: .9; transition: opacity .15s; }
+.pubstrip li img { height: 54px; max-width: 200px; width: auto; object-fit: contain; display: block; border-radius: 0; opacity: .9; transition: opacity .15s; }
 .pubstrip a { text-decoration: none; color: inherit; }
 .pubstrip a:hover img { opacity: 1; }
 /* Six marks stacked one per row made a phone screen of nothing but logos. */
 @media (max-width: 560px) {
   .pubstrip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.4rem; }
   .pubstrip li { min-height: 50px; min-width: 0; }
-  .pubstrip li img { max-width: 100%; max-height: 40px; }
+  .pubstrip li img { max-width: 100%; max-height: 48px; }
 }
 
 /* Booking form, served by RSVPify inside the page */
