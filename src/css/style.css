@@ -818,4 +818,6 @@ img.cover.portrait { width: auto; max-width: 100%; max-height: 80vh; margin-inli
 @media (prefers-reduced-motion: reduce) { .boots-row img { transition: none; } .boots-row a:hover img { transform: none; } }
 /* Three across on phones: a venue left alone on the last row sits in the middle. */
 @media (max-width: 860px) { .venues-wrap .venues:not(.top) li:last-child:nth-child(5n) { grid-column: 2; } }
-.figure-4k { font-size: .85rem; }
+/* The 4K link sits on its own line so it never wraps mid-phrase beside a title. */
+.figure-4k { display: block; width: fit-content; margin-top: .2rem; font-size: .8rem; font-weight: 400; color: rgba(255,255,255,.7); text-underline-offset: .15em; }
+.figure-4k:hover { color: #fff; }
