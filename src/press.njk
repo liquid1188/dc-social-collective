@@ -33,12 +33,14 @@ description: "Articles about DC Social Collective, and how to reach us if you ar
     <div class="coverage" id="more-coverage">
       <h2>{{ press.moreHeading }}</h2>
       {%- if press.moreLede %}<p class="lede">{{ press.moreLede }}</p>{% endif %}
-      {%- for g in press.more %}{% if g.links and g.links.length %}
+      {%- for g in press.more %}
+      {%- set shown = [] %}{% for a in g.links %}{% if not a.hide %}{% if shown.push(a) %}{% endif %}{% endif %}{% endfor %}
+      {%- if shown.length %}
       <div class="coverage-group">
         <h3>{{ g.heading }}</h3>
         {%- if g.note %}<p class="coverage-note">{{ g.note }}</p>{% endif %}
         <ul>
-        {%- for a in g.links %}
+        {%- for a in shown %}
           <li>
             <span class="cpub">{{ a.publication }}</span>
             <span class="cmain"><a href="{{ a.url }}" rel="noopener"{% if a.lang %} lang="{{ a.lang }}" hreflang="{{ a.lang }}"{% endif %}>{{ a.title }}</a>{% if a.note %}<span class="cnote">{{ a.note }}</span>{% endif %}</span>

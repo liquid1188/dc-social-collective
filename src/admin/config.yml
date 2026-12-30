@@ -399,7 +399,7 @@ collections:
             label: Articles
             widget: list
             summary: "{{fields.publication}} · {{fields.title}}"
-            hint: "Newest at the top. The first three are the ones on the homepage."
+            hint: "The first three are the ones on the homepage."
             fields:
               - { name: title, label: Headline, hint: "Copy the headline the way the article writes it." }
               - { name: publication, label: Publication, hint: "For example, National Catholic Register." }
@@ -415,7 +415,7 @@ collections:
             widget: list
             required: false
             summary: "{{fields.heading}}"
-            hint: "The plain list under the articles: radio, coverage abroad, reprints. Each group has its own heading. Remove every group and the list disappears."
+            hint: "The plain list under the articles, in two groups, Print and Radio. Remove every group and the list disappears."
             fields:
               - { name: heading, label: Group heading }
               - { name: note, label: Line under the heading, required: false }
@@ -430,6 +430,7 @@ collections:
                   - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false, hint: "Optional." }
                   - { name: note, label: One line about it, required: false, hint: "Optional. Say if it is a reprint or a translation." }
                   - { name: lang, label: Language code, required: false, hint: "Optional. Two letters when the headline is not in English, for example it, es or pt." }
+                  - { name: hide, label: Hide for now, widget: boolean, default: false, required: false, hint: "Keeps the link saved here but off the page." }
           - { name: contactHeading, label: Heading on the press inquiries block }
           - { name: contactBody, label: Paragraph on the press inquiries block, widget: text }
           - { name: pressStripHeading, label: Line above the list of publications, hint: "The publications are pulled from the articles above, so the list is never out of date." }

@@ -2,7 +2,7 @@
   "heading": "Press",
   "lede": "What writers and editors have said about DC Social Collective, and how to reach us if you are working on a story.",
   "sectionHeading": "In the news",
-  "sectionLede": "Features about the collective, newest first.",
+  "sectionLede": "Features about the collective.",
   "homeHeading": "In the news",
   "homeLink": "All coverage",
   "logosHeading": "As seen in",
@@ -48,12 +48,12 @@
       "hc": 32
     },
     {
-      "name": "Folha de S.Paulo",
-      "logo": "/images/press/logos/folha.svg",
-      "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
-      "h": 24,
-      "hp": 24,
-      "hc": 20
+      "name": "Beliefnet",
+      "logo": "/images/press/logos/beliefnet.svg",
+      "url": "https://www.beliefnet.com/love-family/maga-singles-are-looking-for-love-in-washington.aspx",
+      "h": 34,
+      "hp": 36,
+      "hc": 24
     },
     {
       "name": "RSVPify",
@@ -73,6 +73,15 @@
       "image": "/albums/2026-08-22-all-american-country-nights/249-0256.webp",
       "byline": "Jesús Rodríguez",
       "summary": "The Post on the social scene young conservatives in Washington are building. Our founder explains why he would rather people size each other up in a room than through a phone screen, and why the nights keep selling out."
+    },
+    {
+      "title": "Nessuno vuole uscire con i giovani conservatori di Washington",
+      "publication": "Vanity Fair Italia",
+      "date": "2025-11-01",
+      "url": "https://www.vanityfair.it/article/nessuno-vuole-uscire-con-i-giovani-conservatori-di-washington-la-solitudine-dei-single-pro-trump-nella-capitale-democratica",
+      "image": "/images/gallery/14.jpg",
+      "byline": "Monica Coviello",
+      "summary": "Vanity Fair Italia on how young conservatives in Washington meet each other, with the collective's dances and seasonal parties and the couples who met there. In Italian."
     },
     {
       "title": "From Cloudburst to Country Two-Step: DC Social Collective's Biggest Night Yet",
@@ -115,6 +124,84 @@
   "moreLede": "",
   "more": [
     {
+      "heading": "Print",
+      "note": "",
+      "links": [
+        {
+          "publication": "The Boston Globe",
+          "title": "MAGA singles are looking for love in Washington. It’s a challenge.",
+          "date": "2025-10-28",
+          "url": "https://www.bostonglobe.com/2025/10/28/lifestyle/maga-singles-dating-washington/",
+          "note": "The Washington Post story, reprinted in The Boston Globe.",
+          "lang": "",
+          "hide": false
+        },
+        {
+          "publication": "Folha de S.Paulo",
+          "title": "Achar namorado vira desafio para trumpistas em Washington",
+          "date": "2025-10-29",
+          "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
+          "note": "The Washington Post story, translated into Portuguese in Folha de S.Paulo.",
+          "lang": "pt",
+          "hide": false
+        },
+        {
+          "publication": "Beliefnet",
+          "title": "MAGA Singles Are Looking For Love in Washington. It’s a Challenge.",
+          "date": "2025-11-12",
+          "url": "https://www.beliefnet.com/love-family/maga-singles-are-looking-for-love-in-washington.aspx",
+          "note": "The Washington Post story, reprinted on Beliefnet.",
+          "lang": "",
+          "hide": false
+        },
+        {
+          "publication": "EWTN Great Britain",
+          "title": "‘Faith Through Friendship’: How DC Social Collective Is Building Young-Adult Community in the Nation’s Capital",
+          "date": "",
+          "url": "https://ewtn.co.uk/article-faith-through-friendship-how-dc-social-collective-is-building-young-adult-community-in-the-nations-capital/",
+          "note": "The National Catholic Register feature, republished by EWTN Great Britain.",
+          "lang": "",
+          "hide": false
+        },
+        {
+          "publication": "RSVPify",
+          "title": "Event Spotlight: DC Social Collective",
+          "date": "2024-10-01",
+          "url": "https://rsvpify.com/event-spotlight/dc-social/",
+          "note": "A look at the Harvest Moon Barn Dance at Whiffletree Farm.",
+          "lang": "",
+          "hide": false
+        },
+        {
+          "publication": "Artículo 14",
+          "title": "“Make America Hot Again”: las solteras de MAGA no ligan en Washington",
+          "date": "2025-11-01",
+          "url": "https://www.articulo14.es/internacional/make-america-hot-again-las-solteras-de-maga-no-ligan-en-washington-20251101.html",
+          "note": "In Spanish, by Paula F. Peña.",
+          "lang": "es",
+          "hide": true
+        },
+        {
+          "publication": "Open",
+          "title": "I giovani Maga che non trovano coetanei con cui uscire",
+          "date": "2025-10-31",
+          "url": "https://www.open.online/2025/10/31/giovani-maga-cuore-infranto-difficolta-conservatori-amore-washington/",
+          "note": "In Italian, by Davide Aldrigo.",
+          "lang": "it",
+          "hide": true
+        },
+        {
+          "publication": "TGCOM24",
+          "title": "I pro-Trump faticano a trovare l’amore a Washington",
+          "date": "2025-10-31",
+          "url": "https://www.tgcom24.mediaset.it/mondo/pro-trump-dating-washington_105344872-202502k.shtml",
+          "note": "In Italian.",
+          "lang": "it",
+          "hide": true
+        }
+      ]
+    },
+    {
       "heading": "Radio",
       "note": "",
       "links": [
@@ -124,7 +211,8 @@
           "date": "2025-11-15",
           "url": "https://ondemand.ewtn.com/Home/Play/en/~OI20251115",
           "note": "Ashley McGuire talks with our founder about Catholic community and fellowship in Washington.",
-          "lang": ""
+          "lang": "",
+          "hide": false
         },
         {
           "publication": "The Catholic Association",
@@ -132,97 +220,8 @@
           "date": "2025-11-14",
           "url": "https://thecatholicassociation.org/radio/ep-343-dr-sophia-aguirre-on-catholic-international-university-ai-veterans-day-with-michele-mcaloon-a-look-at-new-usccb-leadership-dcs-catholic-young-adult-scene/",
           "note": "The same interview from the show's producer, with a transcript.",
-          "lang": ""
-        }
-      ]
-    },
-    {
-      "heading": "International coverage",
-      "note": "",
-      "links": [
-        {
-          "publication": "Vanity Fair Italia",
-          "title": "Nessuno vuole uscire con i giovani conservatori di Washington",
-          "date": "2025-11-01",
-          "url": "https://www.vanityfair.it/article/nessuno-vuole-uscire-con-i-giovani-conservatori-di-washington-la-solitudine-dei-single-pro-trump-nella-capitale-democratica",
-          "note": "In Italian, by Monica Coviello. On the collective's dances and seasonal parties, and the couples who met there.",
-          "lang": "it"
-        },
-        {
-          "publication": "Artículo 14",
-          "title": "“Make America Hot Again”: las solteras de MAGA no ligan en Washington",
-          "date": "2025-11-01",
-          "url": "https://www.articulo14.es/internacional/make-america-hot-again-las-solteras-de-maga-no-ligan-en-washington-20251101.html",
-          "note": "In Spanish, by Paula F. Peña.",
-          "lang": "es"
-        },
-        {
-          "publication": "Open",
-          "title": "I giovani Maga che non trovano coetanei con cui uscire",
-          "date": "2025-10-31",
-          "url": "https://www.open.online/2025/10/31/giovani-maga-cuore-infranto-difficolta-conservatori-amore-washington/",
-          "note": "In Italian, by Davide Aldrigo.",
-          "lang": "it"
-        },
-        {
-          "publication": "TGCOM24",
-          "title": "I pro-Trump faticano a trovare l’amore a Washington",
-          "date": "2025-10-31",
-          "url": "https://www.tgcom24.mediaset.it/mondo/pro-trump-dating-washington_105344872-202502k.shtml",
-          "note": "In Italian.",
-          "lang": "it"
-        }
-      ]
-    },
-    {
-      "heading": "Reprints and translations",
-      "note": "",
-      "links": [
-        {
-          "publication": "The Boston Globe",
-          "title": "MAGA singles are looking for love in Washington. It’s a challenge.",
-          "date": "2025-10-28",
-          "url": "https://www.bostonglobe.com/2025/10/28/lifestyle/maga-singles-dating-washington/",
-          "note": "The Washington Post story, as it ran in the Globe.",
-          "lang": ""
-        },
-        {
-          "publication": "Folha de S.Paulo",
-          "title": "Achar namorado vira desafio para trumpistas em Washington",
-          "date": "2025-10-29",
-          "url": "https://www1.folha.uol.com.br/mundo/2025/10/encontrar-parceiro-conservador-vira-desafio-para-trumpistas-solteiros-em-washington.shtml",
-          "note": "The Washington Post story in Portuguese.",
-          "lang": "pt"
-        },
-        {
-          "publication": "Beliefnet",
-          "title": "MAGA Singles Are Looking For Love in Washington. It’s a Challenge.",
-          "date": "2025-11-12",
-          "url": "https://www.beliefnet.com/love-family/maga-singles-are-looking-for-love-in-washington.aspx",
-          "note": "The Washington Post story, reprinted.",
-          "lang": ""
-        },
-        {
-          "publication": "EWTN Great Britain",
-          "title": "‘Faith Through Friendship’: How DC Social Collective Is Building Young-Adult Community in the Nation’s Capital",
-          "date": "",
-          "url": "https://ewtn.co.uk/article-faith-through-friendship-how-dc-social-collective-is-building-young-adult-community-in-the-nations-capital/",
-          "note": "The National Catholic Register feature, republished.",
-          "lang": ""
-        }
-      ]
-    },
-    {
-      "heading": "Event industry",
-      "note": "",
-      "links": [
-        {
-          "publication": "RSVPify",
-          "title": "Event Spotlight: DC Social Collective",
-          "date": "2024-10-01",
-          "url": "https://rsvpify.com/event-spotlight/dc-social/",
-          "note": "A look at the Harvest Moon Barn Dance at Whiffletree Farm.",
-          "lang": ""
+          "lang": "",
+          "hide": false
         }
       ]
     }
