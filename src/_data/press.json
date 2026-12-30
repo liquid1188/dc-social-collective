@@ -234,6 +234,48 @@
       ]
     }
   ],
+  "kit": {
+    "show": true,
+    "eyebrow": "For journalists",
+    "heading": "Press kit",
+    "aboutHeading": "About DC Social Collective",
+    "about": "DC Social Collective curates premier social events for young adults across DC, Maryland, and Virginia. Christopher Byrne founded it in 2021 to rebuild the young adult community lost to the pandemic. Every night opens with a dance lesson and builds to live music, from country nights and salsa at Virginia wineries to black tie balls and jazz soirees.",
+    "quote": "People have made best friends, found roommates, started businesses, and even gotten married after meeting at our events.",
+    "quoteWho": "Christopher Byrne, founder",
+    "quoteSource": "National Catholic Register",
+    "quoteUrl": "https://www.ncregister.com/features/dc-social-collective-builds-young-adult-community",
+    "facts": [
+      {
+        "number": "2021",
+        "label": "Founded by Christopher Byrne"
+      },
+      {
+        "number": "6,000+",
+        "label": "Young adults a year"
+      },
+      {
+        "number": "10,000+",
+        "label": "Instagram followers"
+      },
+      {
+        "number": "500",
+        "label": "Guests at Bull Run in July 2025"
+      }
+    ],
+    "nightsHeading": "What we run",
+    "filesHeading": "Logos and photos",
+    "files": [
+      {
+        "label": "Logo",
+        "file": "/images/logo.png"
+      },
+      {
+        "label": "Logo mark",
+        "file": "/images/logo-mark.png"
+      }
+    ],
+    "photosLabel": "Ask for photos and video"
+  },
   "contactHeading": "Working on a story?",
   "contactBody": "Write to us and we will send photos, numbers, and anyone you would like to talk to. We answer quickly.",
   "pressStripHeading": "We have been published in",

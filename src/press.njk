@@ -54,6 +54,51 @@ description: "Articles about DC Social Collective, and how to reach us if you ar
     {%- endif %}
   </div>
 </section>
+{%- set k = press.kit %}
+{%- if k and k.show %}
+<section class="band navy on-dark kit-band" id="press-kit">
+  <div class="wrap">
+    <p class="eyebrow">{{ k.eyebrow }}</p>
+    <h2>{{ k.heading }}</h2>
+    <div class="kit">
+      <div class="kit-about">
+        <h3>{{ k.aboutHeading }}</h3>
+        <p>{{ k.about }}</p>
+        {%- if k.quote %}
+        <blockquote>
+          <p>“{{ k.quote }}”</p>
+          <cite>{{ k.quoteWho }}{% if k.quoteSource %}, in {% if k.quoteUrl %}<a href="{{ k.quoteUrl }}" rel="noopener">{{ k.quoteSource }}</a>{% else %}{{ k.quoteSource }}{% endif %}{% endif %}</cite>
+        </blockquote>
+        {%- endif %}
+      </div>
+      <div class="kit-side">
+        {%- if k.facts and k.facts.length %}
+        <dl class="kit-facts">
+        {%- for f in k.facts %}
+          <div><dt>{{ f.number }}</dt><dd>{{ f.label }}</dd></div>
+        {%- endfor %}
+        </dl>
+        {%- endif %}
+        <h3>{{ k.nightsHeading }}</h3>
+        <ul class="kit-nights">
+        {%- for x in series %}
+          <li><a href="/gallery/{{ x.slug }}/">{{ x.title }}</a></li>
+        {%- endfor %}
+        </ul>
+      </div>
+      <div class="kit-files-block">
+        <h3>{{ k.filesHeading }}</h3>
+        <p class="kit-files">
+        {%- for f in k.files %}{% if f.file %}
+          <a class="btn ghost small" href="{{ f.file }}" download>{{ f.label }}</a>
+        {%- endif %}{% endfor %}
+          {%- if k.photosLabel %}<a class="btn small" href="mailto:{{ site.email }}?subject=Press%20photos">{{ k.photosLabel }}</a>{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
 <section class="band paper" id="inquiries">
   <div class="wrap two-col" style="align-items:start">
     <div>

@@ -431,6 +431,39 @@ collections:
                   - { name: note, label: One line about it, required: false, hint: "Optional. Say if it is a reprint or a translation." }
                   - { name: lang, label: Language code, required: false, hint: "Optional. Two letters when the headline is not in English, for example it, es or pt." }
                   - { name: hide, label: Hide for now, widget: boolean, default: false, required: false, hint: "Keeps the link saved here but off the page." }
+          - name: kit
+            label: Press kit
+            widget: object
+            collapsed: true
+            hint: "The navy block on the press page that reporters can lift from: who we are, the numbers, a quote and the logo files."
+            fields:
+              - { name: show, label: Show on the press page, widget: boolean, default: true }
+              - { name: eyebrow, label: Small line above, required: false }
+              - { name: heading, label: Heading }
+              - { name: aboutHeading, label: Heading above the paragraph }
+              - { name: about, label: About paragraph, widget: text, hint: "Two or three sentences a reporter can paste as they are." }
+              - { name: quote, label: Quote, widget: text, required: false }
+              - { name: quoteWho, label: Who said it, required: false }
+              - { name: quoteSource, label: Where it was published, required: false }
+              - { name: quoteUrl, label: Link to that article, required: false }
+              - name: facts
+                label: Numbers
+                widget: list
+                summary: "{{fields.number}} · {{fields.label}}"
+                hint: "Four reads best. Keep them current."
+                fields:
+                  - { name: number, label: Number }
+                  - { name: label, label: What it counts }
+              - { name: nightsHeading, label: Heading above the list of nights, hint: "The list itself is the four series from the homepage." }
+              - { name: filesHeading, label: Heading above the downloads }
+              - name: files
+                label: Downloads
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Button text }
+                  - { name: file, label: File, widget: file }
+              - { name: photosLabel, label: Button that emails us for photos, required: false, hint: "Leave empty to hide it." }
           - { name: contactHeading, label: Heading on the press inquiries block }
           - { name: contactBody, label: Paragraph on the press inquiries block, widget: text }
           - { name: pressStripHeading, label: Line above the list of publications, hint: "The publications are pulled from the articles above, so the list is never out of date." }
